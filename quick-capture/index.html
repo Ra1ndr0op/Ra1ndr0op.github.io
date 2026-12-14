@@ -3,22 +3,51 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#ffffff" />
+    <meta name="theme-color" content="#040a1b" />
     <meta name="description" content="Quick Capture 是面向个人创作者的 AI 内容生产 Agent。从长期积累的灵感、经历与观点出发，完成口播稿、视频脚本和公众号文章。" />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Quick Capture · 让 AI 记住你的想法，持续完成你的作品" />
+    <meta property="og:title" content="Quick Capture｜把零散的想法写成完整作品" />
     <meta property="og:description" content="面向个人创作者的 AI 内容生产 Agent，从思想积累到完整作品。" />
     <meta name="twitter:card" content="summary" />
-    <meta name="twitter:title" content="Quick Capture · 让 AI 记住你的想法，持续完成你的作品" />
+    <meta name="twitter:title" content="Quick Capture｜把零散的想法写成完整作品" />
     <meta name="twitter:description" content="面向个人创作者的 AI 内容生产 Agent，从思想积累到完整作品。" />
+    <link rel="preload" href="./fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="icon" href="./quick-capture-logo.png" type="image/png" sizes="512x512" />
     <link rel="apple-touch-icon" href="./quick-capture-logo.png" />
     <script type="application/ld+json">
       {"@context":"https://schema.org","@type":"SoftwareApplication","name":"Quick Capture","applicationCategory":"MultimediaApplication","operatingSystem":"Windows 10+","softwareVersion":"0.1.0","description":"面向个人创作者的 AI 内容生产 Agent，从长期积累的灵感、经历与观点出发完成完整内容作品。"}
     </script>
-    <title>Quick Capture · 让 AI 记住你的想法，持续完成你的作品</title>
-    <script type="module" crossorigin src="/quick-capture/assets/index-Zb5pklZp.js"></script>
-    <link rel="stylesheet" crossorigin href="/quick-capture/assets/index-BQWyxTMp.css">
+    <title>Quick Capture｜把零散的想法写成完整作品</title>
+    <script type="module" crossorigin src="/quick-capture/assets/index-CYcBwoM0.js"></script>
+    <link rel="stylesheet" crossorigin href="/quick-capture/assets/index-CCqH9u1r.css">
   </head>
-  <body><div id="root"></div></body>
+  <body>
+    <div id="root">
+      <main class="container fallback">
+        <h1>把零散的想法<br />写成完整作品</h1>
+        <p>Quick Capture 是面向个人创作者的 AI 内容生产 Agent：从你积累的灵感、经历与观点出发，完成口播稿、视频脚本和公众号文章。</p>
+        <a class="button button-dark" href="./downloads/quick-capture-0.1.0-windows-x64-setup.exe" download>下载 Windows 版</a>
+        <p>Windows 10+ / v0.1.0</p>
+        <h2>价格方案</h2>
+        <p>免费版可永久使用。Pro 每月 29 元起，年付 299 元，当前提供一次 14 天本地试用。</p>
+        <h2>素材如何使用？</h2>
+        <p>搜索和索引在本地完成。只有你明确选择并启动 AI 任务后，本次选中的素材才会发送给模型。</p>
+      </main>
+    </div>
+    <script>
+      window.hallmarkSlots = (images) => {
+        for (const [name, value] of Object.entries(images)) {
+          const slot = document.querySelector(`[data-slot="${name}"]`);
+          if (!slot) continue;
+          const image = new Image();
+          image.alt = value.alt || slot.dataset.alt || '';
+          image.onload = () => {
+            slot.querySelectorAll(':scope > img').forEach((previous) => previous.remove());
+            slot.prepend(image);
+          };
+          image.src = typeof value === 'string' ? value : value.src;
+        }
+      };
+    </script>
+  </body>
 </html>

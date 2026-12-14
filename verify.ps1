@@ -387,7 +387,7 @@ foreach ($needle in @("QUICK_CAPTURE_DOWNLOADS", "quick-capture/quick-capture-0.
 }
 
 $quickCaptureLanding = Read-Text "quick-capture\index.html"
-foreach ($needle in @("Quick Capture", "/quick-capture/assets/", "./quick-capture-logo.png", "让 AI 记住你的想法")) {
+foreach ($needle in @("Quick Capture", "/quick-capture/assets/", "./quick-capture-logo.png", "把零散的想法写成完整作品")) {
   Assert-Contains $quickCaptureLanding $needle "Quick Capture landing page must contain: $needle"
 }
 
