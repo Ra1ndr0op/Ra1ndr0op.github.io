@@ -55,6 +55,13 @@ $requiredFiles = @(
   "quick-capture\index.html",
   "quick-response\index.html",
   "quick-response\landing.css",
+  "quick-response\tokens.css",
+  "quick-response\base.css",
+  "quick-response\celadon.webp",
+  "quick-response\serif-sc.woff2",
+  "quick-response\sans-sc.woff2",
+  "quick-response\NotoSerifSC-OFL.txt",
+  "quick-response\NotoSansSC-OFL.txt",
   "quick-response\landing.js",
   "quick-response\workbench-preview.png",
   "quick-response\favicon.svg",
@@ -392,10 +399,10 @@ foreach ($needle in @("Quick Capture", "/quick-capture/assets/", "./quick-captur
 }
 
 $quickResponseLanding = Read-Text "quick-response\index.html"
-foreach ($needle in @("Quick Response", "./landing.css?v=20261011", "./landing.js?v=20261011", "./workbench-preview.png", "./favicon.svg", "/home.html#products", "https://www.raindropcn.com/quick-response/", "demoForm", "recordPanel")) {
+foreach ($needle in @("Quick Response", "./tokens.css?v=20261214", "./base.css?v=20261214", "./landing.css?v=20261214", "./landing.js?v=20261214", "./workbench-preview.png", "./favicon.svg", "/home.html#products", "https://www.raindropcn.com/quick-response/", "demoForm", "recordPanel", "draftForm", "downloadChecklist")) {
   Assert-Contains $quickResponseLanding $needle "Quick Response landing page must contain: $needle"
 }
-if ($quickResponseLanding -match '/static/|href="/app"') {
+if ($quickResponseLanding -match '/static/|(?:href|action)="/app"') {
   throw "Quick Response must not link to unhosted source backend routes"
 }
 $quickResponseScript = Read-Text "quick-response\landing.js"
@@ -408,7 +415,7 @@ Assert-Contains $schema "quick_response_demo_requests" "schema.sql must define t
 
 Assert-Contains $quickResponseLanding "./app/" "Quick Response must offer a workbench demo entry"
 $quickResponseDemo = Read-Text "quick-response\app\index.html"
-foreach ($needle in @("Quick Response", "预设场景演示", "未调用实时 AI", "输入不会上传", "./app.css?v=demo-20261011", "./demo.js?v=20261011", "type=""module""", "conversationList", "messageInput", "knowledgeView", "data-scenario=""refund""", "data-scenario=""delivery""", "data-scenario=""technical""", "data-scenario=""handoff""")) {
+foreach ($needle in @("Quick Response", "预设场景演示", "未调用实时 AI", "输入不会上传", "./app.css?v=demo-20261011", "./demo.js?v=20261214", "type=""module""", "conversationList", "messageInput", "knowledgeView", "data-scenario=""refund""", "data-scenario=""delivery""", "data-scenario=""technical""", "data-scenario=""handoff""")) {
   Assert-Contains $quickResponseDemo $needle "Quick Response demo must contain: $needle"
 }
 if ($quickResponseDemo -match '/static/|authForm|type="file"') {

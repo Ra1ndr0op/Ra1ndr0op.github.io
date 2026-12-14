@@ -338,3 +338,17 @@ renderDocuments();
 renderConversationList();
 resizeInput();
 showScenario(scenarios.find((scenario) => scenario.id === 'refund'));
+
+if (location.hash === '#draft') {
+  let draft;
+  try {
+    draft = sessionStorage.getItem('qr-workbench-draft');
+    sessionStorage.removeItem('qr-workbench-draft');
+  } catch { /* Storage may be disabled. */ }
+  if (draft) {
+    newConversation();
+    ui.messageInput.value = draft;
+    resizeInput();
+    status('已带入草稿。输入保留在本地，可编辑后匹配预设场景。');
+  }
+}
